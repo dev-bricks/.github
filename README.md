@@ -55,12 +55,12 @@ Last checked: 2026-10-23. Public-only list from live GitHub metadata; private or
 
 | Repository | Public role |
 |---|---|
-| [coma](https://github.com/ellmos-ai/coma) | Communication for Autonomous Subagents (COMAS): zero-dependency Python lifecycle & file protocol layer |
+| [coma](https://github.com/open201miles/coma) | Communication for Autonomous Subagents (COMAS): zero-dependency Python lifecycle & file protocol layer |
 | [companion-for-agy](https://github.com/ellmos-ai/companion-for-agy) | PTY wrapper for agy / Gemini CLI response capture |
-| [ticket-master](https://github.com/ellmos-ai/ticket-master) | Multi-provider triage console for bugs, requests, tickets, and local AI work routing |
-| [lock-master](https://github.com/ellmos-ai/lock-master) | Portable multi-agent file-lock system with Exclusive and Team Locks |
-| [system-gap-master](https://github.com/ellmos-ai/system-gap-master) | Serverless cross-machine sync yard (sync-master) for multi-agent setups |
-| [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) | Zero-dependency SQLite database sync via verified transit snapshots and table merge policies |
+| [ticket-master](https://github.com/open201miles/ticket-master) | Multi-provider triage console for bugs, requests, tickets, and local AI work routing |
+| [lock-master](https://github.com/open201miles/lock-master) | Portable multi-agent file-lock system with Exclusive and Team Locks |
+| [system-gap-master](https://github.com/open201miles/system-gap-master) | Serverless cross-machine sync yard (sync-master) for multi-agent setups |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | Zero-dependency SQLite database sync via verified transit snapshots and table merge policies |
 
 ## Files
 

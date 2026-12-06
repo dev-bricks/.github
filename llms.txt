@@ -94,24 +94,24 @@ The projects are intended for developers who want small, inspectable, local appl
 
 ## Integrated ellmos-ai Multi-Agent Infrastructure
 
-- https://github.com/ellmos-ai/coma
-  - COMAS - COMmunication for Autonomous Subagents (repository ellmos-ai/coma).
+- https://github.com/open201miles/coma
+  - COMAS - COMmunication for Autonomous Subagents (repository open201miles/coma).
   - Zero-dependency Python standard-library lifecycle, file-protocol IPC, status polling, process isolation, and subagent coordination layer.
 
 - https://github.com/ellmos-ai/companion-for-agy
   - PTY-based wrapper for agy (Antigravity CLI / Gemini CLI).
   - Captures Gemini responses via ANSI color extraction from the terminal buffer; available on npm: https://www.npmjs.com/package/companion-for-agy
 
-- https://github.com/ellmos-ai/ticket-master
+- https://github.com/open201miles/ticket-master
   - Cross-platform, multi-provider triage console for bugs, requests, and local AI work routing.
 
-- https://github.com/ellmos-ai/lock-master
+- https://github.com/open201miles/lock-master
   - Portable zero-dependency multi-agent file-lock system (Exclusive and Team Locks).
 
-- https://github.com/ellmos-ai/system-gap-master
+- https://github.com/open201miles/system-gap-master
   - Serverless cross-machine sync yard for multi-agent AI setups.
 
-- https://github.com/ellmos-ai/sqlite-transit-sync
+- https://github.com/open201miles/sqlite-transit-sync
   - User-neutral zero-dependency SQLite database sync module.
 
 ## Audience
