@@ -1,221 +1,182 @@
-"""Text and link parity checks for dev-bricks organization profile, inventory, and public metadata."""
+"""Parity and redirect-shell contract tests for dev-bricks/.github."""
 
 import re
+from datetime import date, timedelta
 from pathlib import Path
+
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-PARITY_FILES = [
-    REPO_ROOT / "README.md",
-    REPO_ROOT / "profile" / "README.md",
-    REPO_ROOT / "profile" / "README_de.md",
-    REPO_ROOT / "llms.txt",
-    REPO_ROOT / "CHANGELOG.md",
-    REPO_ROOT / "SECURITY.md",
-]
-
-PUBLIC_REPOS = [
+SOURCE_PATHS = {
+    "root_readme": REPO_ROOT / "README.md",
+    "profile_readme_en": REPO_ROOT / "profile" / "README.md",
+    "profile_readme_de": REPO_ROOT / "profile" / "README_de.md",
+    "llms": REPO_ROOT / "llms.txt",
+    "changelog": REPO_ROOT / "CHANGELOG.md",
+    "security": REPO_ROOT / "SECURITY.md",
+}
+PARITY_DATE_SOURCES = ("root_readme", "profile_readme_en", "profile_readme_de", "llms", "changelog")
+MOVED_REPOS = (
     "DevCenter",
     "CodeBox",
     "pythonbox",
-    "app-rotator",
     "ApiProber",
     "MethodenAnalyser",
     "githubbot-core",
     "WikiStub-Seed",
     "safe-start-for-codex",
+    "app-rotator",
     "automizer-for-claude-desktop",
     "CareCenter-for-Codex",
     "zombie-killer-tray",
-    "fable-5-hunter",
-    ".github",
-]
-
-PRIVATE_REPOS_DENYLIST = [
+)
+PRIVATE_REPOS_DENYLIST = (
     "automation-master",
     "githubbot",
     "ralph-loop-codex-marketplace",
     "trusted-peer-setup",
-]
-
-PUBLIC_ACTIVITY_DATES = {
-    ".github": "2026-10-23",
-    "githubbot-core": "2026-10-22",
-    "CodeBox": "2026-10-22",
-    "safe-start-for-codex": "2026-10-22",
-    "zombie-killer-tray": "2026-10-22",
-    "ApiProber": "2026-10-21",
-    "CareCenter-for-Codex": "2026-10-21",
-    "WikiStub-Seed": "2026-10-21",
-    "DevCenter": "2026-10-19",
-    "MethodenAnalyser": "2026-10-18",
-    "automizer-for-claude-desktop": "2026-10-16",
-    "app-rotator": "2026-10-07",
-    "pythonbox": "2026-09-22",
-    "fable-5-hunter": "2026-06-25",
+)
+ISO_DATE = r"\d{4}-\d{2}-\d{2}"
+LAST_CHECK_PATTERNS = {
+    "root_readme": rf"<!-- public-index-last-checked:\s*({ISO_DATE})\s*-->",
+    "profile_readme_en": rf"<!-- last-checked:\s*({ISO_DATE})\s*-->",
+    "profile_readme_de": rf"<!-- last-checked:\s*({ISO_DATE})\s*-->",
+    "llms": rf"^## Last-checked:\s*({ISO_DATE})\s*$",
+    "changelog": rf"<!-- last-checked:\s*({ISO_DATE})\s*-->",
 }
+
+
+def latest_changelog_section(text: str) -> str:
+    """Return only the newest version section, excluding historical snapshots."""
+    headings = list(re.finditer(rf"^## \[[^]]+\] - {ISO_DATE}\s*$", text, re.MULTILINE))
+    assert headings, "No versioned changelog section found"
+    end = headings[1].start() if len(headings) > 1 else len(text)
+    return text[headings[0].start() : end]
+
+
+def current_text(source_id: str, text: str) -> str:
+    """Limit snapshot-like parsing to the current declaration."""
+    return latest_changelog_section(text) if source_id == "changelog" else text
+
+
+def extract_last_checked(source_id: str, text: str) -> str:
+    matches = re.findall(
+        LAST_CHECK_PATTERNS[source_id],
+        current_text(source_id, text),
+        flags=re.MULTILINE,
+    )
+    assert len(matches) == 1, f"Expected one last-checked marker in {source_id}, found {matches}"
+    return matches[0]
+
+
+def assert_last_checked_parity(contents: dict[str, str]) -> None:
+    declared_dates = {
+        source_id: extract_last_checked(source_id, contents[source_id])
+        for source_id in PARITY_DATE_SOURCES
+    }
+    assert len(set(declared_dates.values())) == 1, f"Last-checked mismatch: {declared_dates}"
 
 
 @pytest.fixture(scope="module")
 def file_contents():
     contents = {}
-    for path in PARITY_FILES:
+    for source_id, path in SOURCE_PATHS.items():
         assert path.is_file(), f"Required file missing: {path}"
-        data = path.read_bytes()
-        text = data.decode("utf-8")
+        text = path.read_bytes().decode("utf-8")
         assert "\ufffd" not in text, f"Invalid UTF-8 character in {path}"
-        rel_key = path.relative_to(REPO_ROOT).as_posix()
-        contents[rel_key] = text
+        contents[source_id] = text
     return contents
 
 
-def test_files_exist_and_non_empty(file_contents):
-    """Verify all core documentation files exist and have substantial content."""
-    for rel_path, text in file_contents.items():
-        assert len(text) > 300, f"File {rel_path} unexpectedly small ({len(text)} chars)"
-
-    banner = REPO_ROOT / "profile" / "assets" / "app-rotator-banner.svg"
-    assert banner.is_file(), "Missing app-rotator banner SVG"
-    assert banner.stat().st_size > 1000, "app-rotator banner SVG unexpectedly small"
-
-
 def test_markdown_fence_balance(file_contents):
-    """Verify that all markdown files have balanced triple backticks."""
+    """Verify that all markdown and text files have balanced triple backticks."""
     for filename, text in file_contents.items():
         matches = re.findall(r"^```", text, flags=re.MULTILINE)
         assert len(matches) % 2 == 0, f"Unbalanced code fences in {filename}: {len(matches)} count"
 
 
-def test_public_repo_inventory(file_contents):
-    """Verify that all 14 public repositories are documented across primary profile files."""
-    for filename in ["README.md", "profile/README.md", "profile/README_de.md", "llms.txt"]:
-        text = file_contents[filename]
-        for repo in PUBLIC_REPOS:
-            assert repo in text, f"Missing public repo '{repo}' in {filename}"
+def test_check_timestamp_parity(file_contents):
+    """Compare the last-checked values declared by all parity sources."""
+    assert_last_checked_parity(file_contents)
+
+
+@pytest.mark.parametrize("source_id", PARITY_DATE_SOURCES)
+def test_check_timestamp_regression_isolated_per_source(file_contents, source_id):
+    """Prove that an isolated marker drift is detected in every source."""
+    current = extract_last_checked(source_id, file_contents[source_id])
+    replacement = (date.fromisoformat(current) + timedelta(days=1)).isoformat()
+    mutated_text, replacements = re.subn(
+        LAST_CHECK_PATTERNS[source_id],
+        lambda match: match.group(0).replace(match.group(1), replacement),
+        file_contents[source_id],
+        count=1,
+        flags=re.MULTILINE,
+    )
+    assert replacements == 1
+    mutated_contents = {**file_contents, source_id: mutated_text}
+    with pytest.raises(AssertionError, match="Last-checked mismatch"):
+        assert_last_checked_parity(mutated_contents)
+
+
+@pytest.mark.parametrize("source_id", ("root_readme", "profile_readme_en", "profile_readme_de", "llms"))
+def test_redirect_links_to_13upto200_and_open201miles(file_contents, source_id):
+    """Verify canonical redirect links to 13upto200, companion open201miles, and moved tools."""
+    text = file_contents[source_id]
+    assert "https://github.com/13upto200" in text
+    assert "https://github.com/open201miles" in text
+    assert "https://13upto200.github.io/CareCenter-for-Codex/" in text
+    assert "https://github.com/dev-bricks/fable-5-hunter" in text
+    for repo in MOVED_REPOS:
+        assert f"https://github.com/13upto200/{repo}" in text
+        assert f"https://github.com/dev-bricks/{repo}" not in text
+
+
+def test_zero_active_domain_repos_stated(file_contents):
+    assert "0 active domain repositories" in file_contents["root_readme"]
+    assert "0` active domain repositories" in file_contents["profile_readme_en"]
+    assert "0 aktive Fach-Repositories" in file_contents["profile_readme_en"]
+    assert "0` aktive Fach-Repositories" in file_contents["profile_readme_de"]
+    assert "Active domain repository count in dev-bricks: 0" in file_contents["llms"]
 
 
 def test_zero_private_leak_guard(file_contents):
-    """Zero-leak invariant: ensure private repos are NEVER leaked into public profile surfaces.
-
-    Matching is boundary-aware: the private repository `githubbot` must not appear, while the
-    public repository `githubbot-core` is a different name and is allowed.
-    """
-    for filename in ["README.md", "profile/README.md", "profile/README_de.md", "llms.txt"]:
-        text = file_contents[filename]
+    """Ensure private repository names never appear in public profile surfaces."""
+    for source_id in ("root_readme", "profile_readme_en", "profile_readme_de", "llms", "security"):
+        text = file_contents[source_id]
         for private_repo in PRIVATE_REPOS_DENYLIST:
-            pattern = re.compile(
-                rf"(?<![\w.-]){re.escape(private_repo)}(?![\w-])"
-            )
-            assert not pattern.search(text), (
-                f"SECURITY VIOLATION: Private repository '{private_repo}' leaked into public file {filename}!"
-            )
+            pattern = re.compile(rf"(?<![\w.-]){re.escape(private_repo)}(?![\w-])")
+            assert not pattern.search(text), f"Private repository '{private_repo}' leaked in {source_id}"
 
 
-def test_private_leak_guard_distinguishes_similar_names():
-    """The leak guard must reject `githubbot` but accept the public `githubbot-core`."""
-    pattern = re.compile(r"(?<![\w.-])githubbot(?![\w-])")
-    assert pattern.search("https://github.com/dev-bricks/githubbot")
-    assert pattern.search("the githubbot pipeline")
-    assert not pattern.search("https://github.com/dev-bricks/githubbot-core")
-    assert not pattern.search("githubbot-core triage")
-
-
-def test_check_timestamp_parity(file_contents):
-    """Verify that verification timestamps are synchronized to 2026-10-23."""
-    assert "2026-10-23" in file_contents["README.md"]
-    assert "<!-- last-checked: 2026-10-23 -->" in file_contents["profile/README.md"]
-    assert "<!-- last-checked: 2026-10-23 -->" in file_contents["profile/README_de.md"]
-    assert "## Last-checked: 2026-10-23" in file_contents["llms.txt"]
-    assert "2026-10-23" in file_contents["CHANGELOG.md"]
-
-
-def test_public_activity_snapshot(file_contents):
-    """Verify documented activity dates across the public text surfaces."""
-    for repo, date in PUBLIC_ACTIVITY_DATES.items():
-        marker = re.compile(
-            rf"https://github\.com/dev-bricks/{re.escape(repo)}\)[^|]*\| {date} \|"
-        )
-        for filename in ["README.md", "profile/README.md", "profile/README_de.md"]:
-            assert marker.search(file_contents[filename]), (
-                f"Missing activity date {date} for {repo} in {filename}"
-            )
-
-        assert any(
-            date in line and repo in line
-            for line in file_contents["llms.txt"].splitlines()
-        ), f"Missing activity date {date} for {repo} in llms.txt"
-
-
-def test_repository_counts_parity(file_contents):
-    """Verify that active (13) and total (14) public repository counts are consistent."""
-    assert "13%20Active%20Public%20Repos" in file_contents["profile/README.md"]
-    assert "13%20Aktive%20" in file_contents["profile/README_de.md"]
-
-    assert "14 public repositories in total" in file_contents["README.md"]
-    assert "14 public repositories in total" in file_contents["profile/README.md"]
-    assert "14 öffentliche Repositories insgesamt" in file_contents["profile/README_de.md"]
-    assert "Public repository count: 14 total" in file_contents["llms.txt"]
-
-
-def test_verified_and_security_policy_badges_parity(file_contents):
-    """Verify dated badges and canonical security-policy links in both profiles."""
-    en_profile = file_contents["profile/README.md"]
-    de_profile = file_contents["profile/README_de.md"]
-    policy_href = "https://github.com/dev-bricks/.github/blob/main/SECURITY.md"
-
-    assert "Verified-2026--10--23" in en_profile
-    assert "Security_Policy" in en_profile
-    assert f'href="{policy_href}"' in en_profile
-
-    assert "Gepr\u00fcft-2026--10--23" in de_profile
-    assert "Sicherheitsrichtlinie" in de_profile
-    assert f'href="{policy_href}"' in de_profile
-    assert (REPO_ROOT / "SECURITY.md").is_file()
-
-
-def test_security_policy_bilingual_parity(file_contents):
-    """Verify the organization response commitment and repository-specific scope."""
-    sec = file_contents["SECURITY.md"]
-    assert "Security Policy / Sicherheitsrichtlinie" in sec
-    assert "48 hours" in sec
-    assert "These properties vary by repository" in sec
-    assert "Zombie-Killer-Tray tray launcher can request UAC elevation" in sec
-
-
-def test_ecosystem_cross_linking(file_contents):
-    """Verify that sister organizations are properly linked."""
-    ecosystem_orgs = [
-        "open-bricks",
-        "file-bricks",
-        "doc-bricks",
-        "ellmos-ai",
-    ]
-    for org in ecosystem_orgs:
-        assert f"https://github.com/{org}" in file_contents["profile/README.md"] or f"github.com/{org}" in file_contents["profile/README.md"]
-        assert f"https://github.com/{org}" in file_contents["profile/README_de.md"] or f"github.com/{org}" in file_contents["profile/README_de.md"]
-        assert org in file_contents["llms.txt"]
+def test_no_ellmos_brand_in_public_surfaces(file_contents):
+    for source_id in ("root_readme", "profile_readme_en", "profile_readme_de", "llms", "security"):
+        assert "ellmos" not in file_contents[source_id].lower()
 
 
 def test_no_forbidden_local_paths(file_contents):
-    """Ensure no local developer filesystem paths leak into public profile files."""
-    forbidden = [
-        r"C:\Users",
-        "C:/Users",
-        r"C:\_Local_DEV",
-        "C:/_Local_DEV",
-        "OneDrive",
-    ]
-    for filename, text in file_contents.items():
+    forbidden = (r"C:\Users", "C:/Users", r"C:\_Local_DEV", "C:/_Local_DEV", "OneDrive")
+    for source_id, text in file_contents.items():
         for pattern in forbidden:
-            assert pattern not in text, f"Forbidden local path '{pattern}' leaked into {filename}"
+            assert pattern not in text, f"Forbidden local path '{pattern}' in {source_id}"
 
 
-def test_mermaid_architecture_syntax(file_contents):
-    """Verify Mermaid architecture diagrams are present and include app-rotator."""
-    for filename in ["profile/README.md", "profile/README_de.md"]:
-        text = file_contents[filename]
-        assert "```mermaid" in text, f"Missing Mermaid diagram in {filename}"
-        assert "flowchart TD" in text, f"Missing flowchart TD in {filename}"
-        assert 'AR["app-rotator<br/>Desktop Time-Slicing Tray"]' in text, f"Missing app-rotator AR node in {filename}"
-        assert "githubbot-core<br/>" in text, f"Missing githubbot-core node in {filename}"
+def test_profile_language_cross_links(file_contents):
+    assert 'href="README_de.md"' in file_contents["profile_readme_en"]
+    assert 'href="README.md"' in file_contents["profile_readme_de"]
+
+
+def test_umlauts_in_german_sections(file_contents):
+    for source_id in ("profile_readme_en", "profile_readme_de"):
+        text = file_contents[source_id]
+        assert "öffentlichen" in text
+        assert "Hülle" in text
+    assert "ausschließlich" in file_contents["profile_readme_de"]
+
+
+def test_security_policy_invariants(file_contents):
+    sec = file_contents["security"]
+    assert "48 hours" in sec
+    assert "security@open-bricks.org" in sec
+    assert "support@lukasgeiger.com" in sec
+    assert "fable-5-hunter" in sec

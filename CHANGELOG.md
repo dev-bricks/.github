@@ -2,6 +2,16 @@
 
 All notable changes to the organization profile and community health repository will be documented in this file.
 
+## [2.0.0] - 2026-12-07
+
+<!-- last-checked: 2026-12-07 -->
+
+### Redirect Shell Migration to `13upto200`
+- **Moved to `13upto200`:** Transferred all 12 active public developer, IDE, analysis, repository-maintenance, and desktop-runtime repositories (`DevCenter`, `CodeBox`, `pythonbox`, `ApiProber`, `MethodenAnalyser`, `githubbot-core`, `WikiStub-Seed`, `safe-start-for-codex`, `app-rotator`, `automizer-for-claude-desktop`, `CareCenter-for-Codex`, `zombie-killer-tray`) to [`13upto200`](https://github.com/13upto200).
+- **Retained Archived Repository:** `fable-5-hunter` remains archived and read-only in `dev-bricks`.
+- **Redirect Profile:** Converted `profile/README.md` (EN + DE), `profile/README_de.md`, `README.md`, and `llms.txt` into a concise redirect shell reflecting `0` active domain repositories remaining in `dev-bricks`, with companion link to [`open201miles`](https://github.com/open201miles).
+- **Parity Tests:** Updated `tests/test_profile_parity.py` to enforce the redirect-shell contract, zero-private-leak guard, and stale-link protection.
+
 ## [Unreleased] - 2026-10-23
 
 ### Health & Parity
