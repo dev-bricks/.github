@@ -1,186 +1,41 @@
-## Last-checked: 2026-10-23
+## Last-checked: 2026-12-07
 
-# dev-bricks
+# dev-bricks (Redirect Shell -> 13upto200)
 
-> Machine-readable overview for search engines, crawlers, LLM tools, and repository discovery.
+dev-bricks has consolidated into 13upto200 (https://github.com/13upto200) as of 2026-12-07.
+Active domain repository count in dev-bricks: 0 (only https://github.com/dev-bricks/.github and archived https://github.com/dev-bricks/fable-5-hunter remain).
 
-Canonical organization: https://github.com/dev-bricks
-Organization profile repository: https://github.com/dev-bricks/.github
-Ecosystem: open-bricks, file-bricks, doc-bricks, ellmos-ai
-Public repository count: 14 total, including 12 active tool repositories, 1 archived tool repository (fable-5-hunter), and this organization profile repository. Public-only index; private or internal work is intentionally excluded.
-Recent public activity snapshot from the public GitHub API, newest first: .github 2026-10-23, githubbot-core 2026-10-22, CodeBox 2026-10-22, safe-start-for-codex 2026-10-22, zombie-killer-tray 2026-10-22, ApiProber 2026-10-21, CareCenter-for-Codex 2026-10-21, WikiStub-Seed 2026-10-21, DevCenter 2026-10-19, MethodenAnalyser 2026-10-18, automizer-for-claude-desktop 2026-10-16, app-rotator 2026-10-07, pythonbox 2026-09-22, and archived fable-5-hunter 2026-06-25.
-Snapshot note: all activity dates come from one live GitHub API readback on 2026-10-23; the .github entry reflects this profile update.
+Canonical destination organization: https://github.com/13upto200
+Companion assistant organization: https://github.com/open201miles
+Redirect profile repository: https://github.com/dev-bricks/.github
 
-## Positioning
+## Moved standalone tools (now in 13upto200)
 
-dev-bricks is a GitHub organization for local-first developer tools, desktop IDE utilities, static code analysis, passive API discovery, neutral GitHub repository maintenance, desktop application time-slicing, Gemini CLI integration, subagent process & file-protocol lifecycle management, multi-agent workflow routing, file locking, cross-machine agent state sync, structured knowledge-stub datasets, and local maintenance tooling and startup gates for OpenAI Codex Desktop environments.
+- DevCenter: https://github.com/13upto200/DevCenter
+  Local project dashboard with static checks and build helpers.
+- CodeBox: https://github.com/13upto200/CodeBox
+  PySide6 desktop code editor with LSP diagnostics and Git support.
+- pythonbox: https://github.com/13upto200/pythonbox
+  Lightweight Windows Python IDE with integrated debugger.
+- ApiProber: https://github.com/13upto200/ApiProber
+  Passive REST API endpoint inventory and OpenAPI helper.
+- MethodenAnalyser: https://github.com/13upto200/MethodenAnalyser
+  Static Python AST analysis for imports, dead code, and duplicates.
+- githubbot-core: https://github.com/13upto200/githubbot-core
+  Standard-library GitHub triage, reporting, and exact-SHA review receipts.
+- WikiStub-Seed: https://github.com/13upto200/WikiStub-Seed
+  Multilingual structured JSON/Markdown knowledge stub framework.
+- safe-start-for-codex: https://github.com/13upto200/safe-start-for-codex
+  Staged startup gate preventing automation launch storms.
+- app-rotator: https://github.com/13upto200/app-rotator
+  Windows tray utility for time-slicing resource-heavy desktop apps.
+- automizer-for-claude-desktop: https://github.com/13upto200/automizer-for-claude-desktop
+  Scheduler utility for desktop-hosted tasks.
+- CareCenter-for-Codex: https://github.com/13upto200/CareCenter-for-Codex (https://13upto200.github.io/CareCenter-for-Codex/)
+  Local maintenance tray and diagnostics CLI for Codex Desktop.
+- zombie-killer-tray: https://github.com/13upto200/zombie-killer-tray
+  Conservative tray cleanup for orphaned MCP and language-server processes.
 
-The projects are intended for developers who want small, inspectable, local applications instead of large cloud-first developer platforms.
+## Retained archived repository in dev-bricks
 
-## Public repository directory
-
-- https://github.com/dev-bricks/.github
-  - Organization profile and shared community health repository.
-  - Maintains the public GitHub start page, issue templates, community workflows, security policy, contribution guidance, and this machine-readable repository index.
-
-- https://github.com/dev-bricks/DevCenter
-  - Local-first Python IDE and developer toolkit.
-  - PySide6 desktop application for project dashboards, static analysis, PyInstaller builds, and optional AI-assisted coding workflows.
-
-- https://github.com/dev-bricks/CodeBox
-  - Local-first desktop code editor for Windows.
-  - Supports LSP diagnostics, terminal workflows, project navigation, Git integration, and multiple programming languages.
-
-- https://github.com/dev-bricks/pythonbox
-  - Lightweight Python IDE for Windows.
-  - Includes PDB debugging, linting, code folding, Git status, and local execution workflows.
-
-- https://github.com/dev-bricks/ApiProber
-  - Passive REST API discovery and documentation for owned or authorized services.
-  - Designed for API documentation, endpoint inventory, OpenAPI-oriented exploration, and local SQLite-backed analysis.
-
-- https://github.com/dev-bricks/MethodenAnalyser
-  - Static Python code analyzer.
-  - Finds unused imports, dead definitions, similar code blocks, AST structure, and JSON-exportable analysis results.
-
-- https://github.com/dev-bricks/githubbot-core
-  - Neutral GitHub maintenance core written in Python with the standard library only.
-  - Issue triage, duplicate detection, repository reports, preview/apply (dry-run first) actions, a plugin SPI, and code-review receipts bound to an exact commit SHA.
-  - Search focus: GitHub automation, repository maintenance, issue triage CLI, pull-request review receipts.
-
-- https://github.com/dev-bricks/WikiStub-Seed
-  - Local-first bilingual JSON knowledge framework for AI-assisted research, documentation, learning systems, ontology seeds, and LLM workflows.
-  - Ships 630+ compact German/English knowledge stubs across 12 scientific and cultural domains, with prepared ES/ZH/JA/RU language slots.
-  - Includes Python tools for validation, statistics, consistency checks, Markdown export, and PWA-ready data scaffolding.
-
-- https://github.com/dev-bricks/app-rotator
-  - Windows tray application that time-slices resource-heavy desktop apps (MIT, Python 3.11+).
-  - Runs exactly one configured app at a time, closes it after its slot, waits with all managed apps closed, continues in configured order.
-
-- https://github.com/dev-bricks/safe-start-for-codex
-  - Unofficial Windows startup gate for Codex Desktop automations.
-  - Pauses currently active local automations, launches Codex Desktop, and releases the paused automations gradually to avoid startup surges.
-
-- https://github.com/dev-bricks/automizer-for-claude-desktop
-  - Unofficial scheduler and automation-control utility for Claude Desktop.
-  - Creates and changes planned Claude Desktop tasks reliably from inside the app, from outside it, or while the app is closed.
-  - Search focus: Claude Desktop scheduled tasks, Claude automation control, Windows local automation maintenance.
-
-- https://github.com/dev-bricks/CareCenter-for-Codex
-  - Local Windows tray and CLI for maintaining OpenAI Codex Desktop.
-  - Focuses on repair, cleanup, diagnostics, database/log maintenance, and safe local operational support.
-
-- https://github.com/dev-bricks/zombie-killer-tray
-  - Conservative Windows tray utility for cleaning up orphaned Model Context Protocol (MCP) and language-server processes.
-  - Verifies process identity and dead-parent state, and requires equal CPU tick readings across sampled observations before termination; never performs blanket process-tree kills.
-
-- https://github.com/dev-bricks/fable-5-hunter
-  - Zero-dependency availability watcher for the Claude Fable 5 model in the Claude Code CLI (archived).
-  - Polls periodically and notifies you the moment the model is reachable again.
-  - Delivers via Telegram, Discord, ntfy, desktop notification, or file fallback; runs 24/7 with autostart on Windows and macOS.
-
-## Current public activity
-
-- 2026-10-23: `.github`
-- 2026-10-22: `githubbot-core`, `CodeBox`, `safe-start-for-codex`, `zombie-killer-tray`
-- 2026-10-21: ApiProber, CareCenter-for-Codex, WikiStub-Seed
-- 2026-10-19: DevCenter
-- 2026-10-18: MethodenAnalyser
-- 2026-10-16: automizer-for-claude-desktop
-- 2026-10-07: app-rotator
-- 2026-09-22: pythonbox
-- 2026-06-25: `fable-5-hunter` (archived)
-> **Snapshot:** all activity dates come from one live GitHub API readback on 2026-10-23; the `.github` entry reflects this profile update.
-
-## Integrated ellmos-ai Multi-Agent Infrastructure
-
-- https://github.com/open201miles/coma
-  - COMAS - COMmunication for Autonomous Subagents (repository open201miles/coma).
-  - Zero-dependency Python standard-library lifecycle, file-protocol IPC, status polling, process isolation, and subagent coordination layer.
-
-- https://github.com/ellmos-ai/companion-for-agy
-  - PTY-based wrapper for agy (Antigravity CLI / Gemini CLI).
-  - Captures Gemini responses via ANSI color extraction from the terminal buffer; available on npm: https://www.npmjs.com/package/companion-for-agy
-
-- https://github.com/open201miles/ticket-master
-  - Cross-platform, multi-provider triage console for bugs, requests, and local AI work routing.
-
-- https://github.com/open201miles/lock-master
-  - Portable zero-dependency multi-agent file-lock system (Exclusive and Team Locks).
-
-- https://github.com/open201miles/system-gap-master
-  - Serverless cross-machine sync yard for multi-agent AI setups.
-
-- https://github.com/open201miles/sqlite-transit-sync
-  - User-neutral zero-dependency SQLite database sync module.
-
-## Audience
-
-- Python developers who want lightweight, local desktop tooling without cloud dependency
-- Developers working with OpenAI Codex Desktop, Gemini CLI (agy), or Claude Code
-- Maintainers who need neutral, auditable GitHub repository maintenance and review receipts
-- Multi-agent teams that need subagent lifecycle control, local file locking, ticket routing, and workflow handoff utilities
-- LLM builders who need structured JSON/Markdown seed data for research, documentation, ontology, or RAG contexts
-- Teams maintaining internal Python codebases and needing static analysis tools
-- API developers documenting or inventorying REST endpoints on owned or authorized services
-- Windows-first developers looking for local IDE and code editing tools
-
-## Search Phrases
-
-```
-dev-bricks local-first developer tools
-dev-bricks Python IDE
-dev-bricks PySide6 code editor
-dev-bricks coma subagent lifecycle
-dev-bricks coma communication for autonomous subagents
-dev-bricks subagent file protocol status polling
-dev-bricks static Python analysis
-dev-bricks passive API discovery
-dev-bricks OpenAPI inventory
-dev-bricks githubbot-core GitHub maintenance core
-dev-bricks stdlib-only GitHub issue triage CLI
-dev-bricks repository reports and duplicate detection
-dev-bricks exact-SHA code review receipts
-dev-bricks preview and apply dry-run GitHub actions
-dev-bricks app-rotator desktop time-slicing
-dev-bricks VRAM management for local AI desktop apps
-dev-bricks Windows tray app resource time-slicing
-dev-bricks Codex Claude Antigravity time-slicing
-dev-bricks fail-closed desktop app rotator
-dev-bricks Codex Desktop maintenance
-dev-bricks zombie killer orphaned MCP process cleanup
-dev-bricks conservative Windows orphan process reaper
-dev-bricks Safe Start for Codex
-dev-bricks Codex automation startup gate
-dev-bricks automizer for Claude Desktop
-dev-bricks Claude Desktop scheduled tasks automation
-dev-bricks companion for agy
-dev-bricks Gemini CLI wrapper
-dev-bricks Claude Fable 5 availability watcher
-dev-bricks Claude Code model monitor
-dev-bricks ticket-master AI ticket routing
-dev-bricks local AI work routing
-dev-bricks lock-master multi-agent file locking
-dev-bricks system-gap-master serverless sync yard
-dev-bricks sync-master cross-machine agent sync
-dev-bricks sqlite-transit-sync serverless SQLite sync
-dev-bricks SQLite transit snapshots
-dev-bricks row-level merge policies SQLite
-dev-bricks WikiStub-Seed JSON knowledge framework
-dev-bricks multilingual knowledge stubs
-dev-bricks LLM knowledge base seed
-dev-bricks ontology seed dataset
-dev-bricks multi-agent orchestration
-dev-bricks Windows developer tools
-```
-
-## Related organizations
-
-- https://github.com/open-bricks
-- https://github.com/file-bricks
-- https://github.com/doc-bricks
-- https://github.com/ellmos-ai
-
-## Usage boundaries
-
-API discovery and analysis tools are documented for owned systems, local projects, test environments, or services where the user has explicit authorization. The organization profile should not be interpreted as authorization for third-party probing or scanning.
+- fable-5-hunter: https://github.com/dev-bricks/fable-5-hunter (archived, read-only)
