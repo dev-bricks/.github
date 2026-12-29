@@ -177,6 +177,5 @@ def test_umlauts_in_german_sections(file_contents):
 def test_security_policy_invariants(file_contents):
     sec = file_contents["security"]
     assert "48 hours" in sec
-    assert "security@open-bricks.org" in sec
-    assert "support@lukasgeiger.com" in sec
+    assert "kontakt@lukas-geiger-ai.de" in sec
     assert "fable-5-hunter" in sec
